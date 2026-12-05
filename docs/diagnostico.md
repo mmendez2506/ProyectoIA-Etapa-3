@@ -1,0 +1,55 @@
+# Diagnóstico del modelo
+
+Sección 2.4 del artículo de la Etapa 2. Todas las cifras salen de `src/diagnostico_modelo.py` y `src/ablacion_ids.py` (resultados en `resultados/diagnostico/`) y usan solo datos de desarrollo (t₀ < 2025). La prueba final no se toca.
+
+## 2.4.1 Curvas de aprendizaje y diagnóstico de ajuste
+
+Para diagnosticar si el modelo sufre de sobreajuste o subajuste se construyeron curvas de aprendizaje con los datos de desarrollo (observaciones anteriores a 2025), sin tocar la prueba final. Para cada uno de los cuatro bloques de validación temporal se entrenó el modelo con fracciones crecientes de los vendedores de entrenamiento (10, 20, 35, 50, 75 y 100 %), seleccionados al azar con cinco semillas, y se midió el AUC tanto sobre los datos de entrenamiento como sobre el bloque de validación. Las curvas resumen el promedio entre bloques y semillas. Se empleó en cada estudio su modelo final: la regresión logística en el estudio principal y, en el de vendedores nuevos, el promedio de los rangos de una regresión logística y de CatBoost (500 iteraciones, profundidad 4; en el conjunto, la parte de CatBoost promedia cinco semillas, igual que en la prueba final).
+
+**Tabla 1. Curva de aprendizaje del estudio principal (AUC promedio entre bloques y semillas)**
+
+| **Fracción de vendedores de entrenamiento** | **Filas de entrenamiento (promedio)** | **AUC en entrenamiento** | **AUC en validación** | **Desviación estándar en validación** |
+|---------------------------------------------|---------------------------------------|--------------------------|-----------------------|---------------------------------------|
+| 10 %                                        | 87                                    | 0.985                    | 0.569                 | 0.081                                 |
+| 20 %                                        | 173                                   | 0.937                    | 0.624                 | 0.074                                 |
+| 35 %                                        | 300                                   | 0.881                    | 0.673                 | 0.073                                 |
+| 50 %                                        | 427                                   | 0.849                    | 0.687                 | 0.066                                 |
+| 75 %                                        | 644                                   | 0.819                    | 0.728                 | 0.047                                 |
+| 100 %                                       | 865                                   | 0.797                    | 0.739                 | 0.024                                 |
+
+![Curva de aprendizaje del estudio principal](../resultados/diagnostico/curva_aprendizaje_principal.png)
+
+*Figura A. Curva de aprendizaje del estudio principal: AUC en entrenamiento y en validación según el tamaño del entrenamiento.*
+
+Con pocos datos el modelo sobreajusta de manera marcada: con el 10 % de los vendedores el AUC de entrenamiento es de 0.985 y el de validación de apenas 0.569. A medida que crece el entrenamiento, las dos curvas convergen: con todos los datos disponibles el AUC de entrenamiento baja a 0.797 y el de validación sube a 0.739, con una brecha de 0.058, que se considera moderada. La variabilidad en validación también se reduce de forma clara (de 0.081 a 0.024). Al pasar del 50 % al 100 % de los datos, el AUC de validación aún mejora 0.052 y la curva no se ha aplanado, lo que indica que más datos seguirían ayudando. En conjunto, el modelo no presenta subajuste (el AUC de validación supera con holgura el azar) ni sobreajuste severo con el tamaño completo, y su limitación principal es la escasez de positivos más que la capacidad del modelo.
+
+El estudio de vendedores nuevos muestra una brecha mayor. El AUC de entrenamiento del conjunto pasa de 0.998 con el 10 % de los datos a 0.948 con todos, mientras que el de validación sube de 0.625 a 0.772, con una brecha final de 0.176, que se clasifica como sobreajuste. El AUC de entrenamiento se mantiene cercano a 1 aun con pocos datos, lo que indica que el modelo ajusta muy bien el entrenamiento. Aun así, el AUC de validación es el más alto de los dos estudios y sigue mejorando (0.034 al pasar del 50 % al 100 % de los datos), de modo que la brecha no se traduce en una caída del desempeño fuera de muestra. Con los 610 vendedores de entrenamiento promedio, una regularización más fuerte o más datos podrían reducirla. Cabe señalar que, en la prueba final, el conjunto no supera de manera concluyente a la regresión logística sola (diferencia de 0.013, con un intervalo de confianza del 95 % de −0.004 a 0.033), por lo que la complejidad adicional no está demostrada.
+
+![Curva de aprendizaje del estudio de vendedores nuevos](../resultados/diagnostico/curva_aprendizaje_nuevos.png)
+
+*Figura B. Curva de aprendizaje del estudio de vendedores nuevos.*
+
+## 2.4.2 Análisis de errores
+
+Para analizar los errores se señala como riesgoso al 20 % de las observaciones con mayor puntaje dentro de cada bloque de validación: exactamente k = round(n · 0.2) observaciones, con los empates en el corte resueltos al azar con una semilla fija (`validacion.senalar_top`). La prueba final usó la regla del cuantil 0.8, que con empates puede señalar algo más del 20 %. Con ese criterio, los resultados agregados de los cuatro bloques se muestran en la Tabla 2.
+
+**Tabla 2. Aciertos y errores con el 20 % de mayor riesgo señalado (agregado de los cuatro bloques de validación)**
+
+| **Estudio** | **Verdaderos positivos** | **Falsos positivos** | **Falsos negativos** | **Verdaderos negativos** | **Sensibilidad** | **Precisión** | **Prevalencia** |
+|-------------|--------------------------|----------------------|----------------------|--------------------------|------------------|---------------|-----------------|
+| Principal   | 54                       | 387                  | 44                   | 1,720                    | 55.1 %           | 12.2 %        | 4.4 %           |
+| Nuevos      | 68                       | 68                   | 107                  | 443                      | 38.9 %           | 50.0 %        | 25.5 %          |
+
+En el estudio principal, el modelo detecta el 55.1 % de los casos positivos señalando solo al 20 % de las observaciones, con una precisión del 12.2 %, es decir, 2.8 veces la prevalencia. La mayor parte de los errores son falsos positivos (387 frente a 44 falsos negativos), lo que es esperable con una clase positiva tan rara. En el estudio de vendedores nuevos la precisión es del 50.0 % frente a una prevalencia del 25.5 %, pero la sensibilidad es menor (38.9 %), de modo que el modelo deja pasar a más de la mitad de los casos.
+
+El rasgo que más distingue a los grupos de errores en el estudio principal es la antigüedad del vendedor. La antigüedad mediana de los verdaderos positivos es de 69.5 días, la de los falsos positivos de 124 días, la de los falsos negativos de 119 días y la de los verdaderos negativos de 395.5 días. El modelo señala, por tanto, principalmente a vendedores relativamente recientes, y muchos de ellos no terminan en deuda; esto coincide con la disparidad por antigüedad que se reporta en el análisis de equidad. Los falsos negativos tienen una antigüedad parecida a la de los falsos positivos y mayor que la de los verdaderos positivos, de modo que los casos que el modelo omite corresponden en promedio a vendedores menos recientes que los que logra detectar. Además, el 12.7 % de los falsos positivos y el 11.4 % de los falsos negativos habían tenido una deuda previa, frente al 5.6 % de los verdaderos positivos. Finalmente, 84 vendedores aparecen como falsos positivos en dos o más fotografías, lo que sugiere un perfil persistente de vendedores que parecen riesgosos sin llegar a caer en deuda con abandono.
+
+En el estudio de vendedores nuevos, la antigüedad es constante (14 días) por construcción y casi ningún vendedor tiene deuda previa, por lo que esas variables no permiten discriminar entre grupos de errores. Lo que distingue a los grupos son variables de dinámica y de dinero: el cambio relativo de la venta entre la primera y la segunda mitad de la ventana tiene una mediana de 0.095 en los verdaderos positivos y de 0.155 en los falsos positivos, mientras que en los falsos negativos es de −0.039; el cociente entre préstamos y venta y entre envíos para premios y venta también es mayor en los verdaderos y falsos positivos (0.043 y 0.046) que en los falsos negativos (0.000). Estas diferencias describen cómo se distinguen los vendedores detectados de los omitidos, pero no establecen qué variables usa el modelo para decidir; esa interpretación requiere el análisis de explicabilidad. Deben tomarse, además, con cautela, dado el reducido número de vendedores por grupo.
+
+## 2.4.3 Costo computacional de la búsqueda de hiperparámetros
+
+El espacio de búsqueda de los modelos de árboles de gradiente contiene 2,304 combinaciones, de las cuales se evaluaron 40 mediante búsqueda aleatoria, cada una en los cuatro bloques de validación. El ajuste de un modelo de LightGBM toma entre 0.03 y 0.11 segundos en el estudio principal (0.04 y 0.13 en el de vendedores nuevos), según la configuración, medidos en el equipo usado para el análisis. Esto implica una cota superior de unos 18 segundos para toda la búsqueda en el estudio principal y de 22 segundos en el de nuevos. El costo computacional no es, por tanto, la restricción relevante de la búsqueda; la restricción es la escasez de positivos, que hace que explorar muchas más combinaciones sobre los mismos bloques aumente el riesgo de seleccionar una configuración que solo funciona bien por azar en la validación.
+
+## 2.4.4 Contribución del índice de desarrollo social
+
+Dado que el índice de desarrollo social se incorpora con su edición de 2023 para todas las fechas, incluidas fotografías anteriores a su publicación, se midió cuánto depende de él el modelo final de vendedores nuevos. Se repitió la validación temporal de desarrollo retirando el grupo del índice (de 65 a 58 variables) y manteniendo el resto del procedimiento. El AUC medio pasa de 0.7721 a 0.7509, una caída de 0.021 con un intervalo de confianza del 95 % de −0.036 a −0.006, calculado mediante bootstrap pareado por vendedor. El índice contribuye, por tanto, de forma pequeña pero distinguible de cero al desempeño; la caída es mayor en los bloques 2023-S1 y 2023-S2 (de 0.724 a 0.706 y de 0.792 a 0.726) y casi nula o inversa en los de 2024. Este análisis cuantifica la dependencia del modelo respecto del índice, pero no permite separar cuánto de ese aporte proviene de información socioeconómica legítima y cuánto de haber usado una edición posterior a las fechas de las fotografías; esa distinción requeriría una serie histórica del índice, que no está disponible. En el estudio principal el conjunto seleccionado (contexto, dinero, producto) no incluye el índice, por lo que este punto no lo afecta.
