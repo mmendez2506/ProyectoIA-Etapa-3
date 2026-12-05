@@ -7,7 +7,7 @@ el puntaje y el SHAP a alguien que no es técnico. Es la opción "agente asesor 
 Cada mensaje, llamada a herramienta y respuesta se guarda en resultados/etapa3/registro_agente.jsonl.
 
 Uso, desde la raíz del repo:
-    python src/agente/asesor.py                   # chat con el modelo real (necesita ANTHROPIC_API_KEY)
+    python src/agente/asesor.py                   # chat con el modelo real (ANTHROPIC_API_KEY o GEMINI_API_KEY)
     python src/agente/asesor.py --una "¿Qué riesgo tiene el vendedor 31?"
     python src/agente/asesor.py --simulado        # sin API, solo para probar el flujo; no es un agente LLM
 
@@ -90,7 +90,7 @@ class LLMAnthropic:
         except ImportError:
             raise SystemExit('Falta instalar el paquete:  pip install anthropic')
         if not os.environ.get('ANTHROPIC_API_KEY'):
-            raise SystemExit('Falta la variable ANTHROPIC_API_KEY (o usa --simulado para probar sin API).')
+            raise SystemExit('Falta la variable ANTHROPIC_API_KEY (o usa --simulado para probar sin API, o GEMINI_API_KEY para Gemini).')
         self.cliente, self.nombre = anthropic.Anthropic(), modelo
 
     def paso(self, sistema, mensajes, herramientas):
@@ -98,6 +98,18 @@ class LLMAnthropic:
                                          tools=herramientas, messages=mensajes)
         return dict(texto=''.join(b.text for b in r.content if b.type == 'text'),
                     llamadas=[dict(id=b.id, nombre=b.name, args=dict(b.input)) for b in r.content if b.type == 'tool_use'])
+
+
+def crear_llm():
+    """Elige el modelo de lenguaje: AGENTE_PROVEEDOR=gemini o anthropic. Si no se dice, usa la clave que esté puesta."""
+    prov = os.environ.get('AGENTE_PROVEEDOR', '').lower()
+    if not prov:
+        hay_gemini = os.environ.get('GEMINI_API_KEY') or os.environ.get('GOOGLE_API_KEY')
+        prov = 'gemini' if hay_gemini and not os.environ.get('ANTHROPIC_API_KEY') else 'anthropic'
+    if prov == 'gemini':
+        from agente.llm_gemini import LLMGemini
+        return LLMGemini()
+    return LLMAnthropic()
 
 
 class LLMSimulado:
@@ -164,7 +176,7 @@ class LLMSimulado:
 
 class AgenteRiesgo:
     def __init__(self, llm=None, servicio=None, registro=None, simular_caida=False):
-        self.llm = llm or LLMAnthropic()
+        self.llm = llm or crear_llm()
         self.servicio = servicio or ServicioRiesgo()
         self.registro = registro or Registro()
         self.simular_caida = simular_caida or os.environ.get('AGENTE_SIMULAR_CAIDA') == '1'
@@ -223,7 +235,7 @@ def main():
     p.add_argument('--una', help='hace una sola pregunta y termina')
     p.add_argument('--simular-caida', action='store_true', help='la herramienta falla, para probar el manejo de errores')
     a = p.parse_args()
-    agente = AgenteRiesgo(llm=LLMSimulado() if a.simulado else LLMAnthropic(), simular_caida=a.simular_caida)
+    agente = AgenteRiesgo(llm=LLMSimulado() if a.simulado else crear_llm(), simular_caida=a.simular_caida)
     print(f'Agente listo (sesión {agente.registro.sesion}, registro: {agente.registro.ruta}).'
           + ('  MODO SIMULADO: sin modelo de lenguaje.' if a.simulado else ''))
     if a.una:

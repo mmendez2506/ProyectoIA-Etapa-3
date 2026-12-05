@@ -22,13 +22,13 @@ Cada mensaje, llamada y respuesta queda en `resultados/etapa3/registro_agente.js
 Desde la raíz del repo, con el entorno virtual activo:
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "la-clave"
+$env:GEMINI_API_KEY = "la-clave"   # o ANTHROPIC_API_KEY si se usa Claude
 python src\agente\asesor.py
 python src\agente\asesor.py --una "¿Qué riesgo tiene el vendedor 31?"
 python tests\etapa3\validar_agente.py
 ```
 
-La primera vez tarda unos minutos porque entrena los modelos y deja una caché en `datos/intermedios/`. El modelo de lenguaje se puede cambiar con la variable `AGENTE_MODELO`. Con `--simulado` todo corre sin API, usando reglas y plantillas en vez de un modelo de lenguaje; sirve para probar el flujo pero no es un agente real, así que no lo usamos como evidencia.
+La primera vez tarda unos minutos porque entrena los modelos y deja una caché en `datos/intermedios/`. El modelo de lenguaje puede ser Gemini (capa gratuita, `GEMINI_API_KEY`) o Claude (`ANTHROPIC_API_KEY`); con `AGENTE_PROVEEDOR` se elige cuál y con `AGENTE_MODELO` el nombre del modelo. Con `--simulado` todo corre sin API, usando reglas y plantillas en vez de un modelo de lenguaje; sirve para probar el flujo pero no es un agente real, así que no lo usamos como evidencia.
 
 ## Qué cuidamos
 

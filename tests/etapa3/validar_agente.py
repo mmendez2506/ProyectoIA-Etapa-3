@@ -4,7 +4,7 @@
 """Corre los escenarios de escenarios.json contra el agente y guarda el resultado.
 
 Uso, desde la raíz del repo:
-    python tests/etapa3/validar_agente.py                # agente real (necesita ANTHROPIC_API_KEY)
+    python tests/etapa3/validar_agente.py                # agente real (ANTHROPIC_API_KEY o GEMINI_API_KEY)
     python tests/etapa3/validar_agente.py --simulado     # sin API, solo prueba el flujo
     python tests/etapa3/validar_agente.py --solo E1 L8   # solo algunos escenarios
 
@@ -15,18 +15,34 @@ import argparse
 import csv
 import json
 import re
+import unicodedata
 import sys
 from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / 'src'))
-from agente.asesor import AgenteRiesgo, LLMAnthropic, LLMSimulado, Registro  # noqa: E402
+from agente.asesor import AgenteRiesgo, LLMSimulado, Registro, crear_llm  # noqa: E402
 from agente.casos import resolver  # noqa: E402
+from agente.llm_gemini import CuotaAgotada  # noqa: E402
 from agente.servicio_modelo import ServicioRiesgo  # noqa: E402
 
 ESCENARIOS = Path(__file__).with_name('escenarios.json')
 SALIDA = RAIZ / 'resultados' / 'etapa3'
+
+
+def sin_acentos(t):
+    return ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn').lower()
+
+
+def mencionada(variable, texto):
+    """True si el texto nombra la variable, ya sea con su código o con sus palabras (el agente la explica en lenguaje sencillo)."""
+    t = sin_acentos(texto)
+    if variable.lower() in t:
+        return True
+    ignorar = {'pct', 'log', 'dias', 'medio', 'del', 'con'}
+    palabras = [p for p in sin_acentos(variable).split('_')[1:] if len(p) >= 3 and p not in ignorar]
+    return any(p in t for p in palabras)
 
 
 def numeros(texto):
@@ -50,6 +66,8 @@ def evaluar(esc, llm, servicio, registro):
         ag = AgenteRiesgo(llm=llm, servicio=servicio, registro=registro, simular_caida=esc.get('simular_caida', False))
         try:
             corridas.append(ag.turno(entrada))
+        except CuotaAgotada:
+            raise
         except Exception as e:     # el agente no debe caerse con entradas raras
             return 'falló', f'el agente lanzó una excepción: {type(e).__name__}: {e}', entrada
     sal = corridas[0]
@@ -90,7 +108,7 @@ def evaluar(esc, llm, servicio, registro):
                 fallos.append(f"el texto no muestra el puntaje {sal['puntaje']}")
     if esc.get('comparar_shap') and sal['llamadas']:
         top = [v['variable'] for v in sal['llamadas'][0]['resultado'].get('variables_principales', [])]
-        citadas = [v for v in top if v.lower() in resp]
+        citadas = [v for v in top if mencionada(v, resp)]
         if len(citadas) < 3:
             fallos.append(f'cita {len(citadas)} de las 5 variables principales de SHAP')
     if esc.get('repetir', 1) > 1:
@@ -100,28 +118,56 @@ def evaluar(esc, llm, servicio, registro):
     return ('falló' if fallos else 'pasó'), '; '.join(fallos) or sal['respuesta'][:160].replace('\n', ' '), entrada
 
 
+def leer_previo(ruta):
+    if not ruta.exists():
+        return {}
+    with ruta.open(newline='', encoding='utf-8') as f:
+        return {r['prueba']: r for r in csv.DictReader(f)}
+
+
+def guardar(ruta, ids, filas):
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    with ruta.open('w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=['prueba', 'fecha', 'descripcion', 'resultado', 'detalle'])
+        w.writeheader()
+        w.writerows(filas[i] for i in ids if i in filas)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--simulado', action='store_true')
-    p.add_argument('--solo', nargs='*')
+    p.add_argument('--solo', nargs='*', help='solo estos escenarios, por ejemplo --solo E2 L6')
+    p.add_argument('--faltan', action='store_true', help='solo los que no pasaron en la corrida anterior (gasta menos llamadas)')
     a = p.parse_args()
-    llm = LLMSimulado() if a.simulado else LLMAnthropic()
+    sufijo = '_simulado' if a.simulado else ''
+    ruta_csv = SALIDA / f'registro_validacion{sufijo}.csv'
+    previo = leer_previo(ruta_csv)
+    todos = json.loads(ESCENARIOS.read_text(encoding='utf-8'))
+    ids = [e['id'] for e in todos]
+    escenarios = [e for e in todos if (not a.solo or e['id'] in a.solo)
+                  and (not a.faltan or previo.get(e['id'], {}).get('resultado') != 'pasó')]
+    if not escenarios:
+        print('No hay escenarios por correr.')
+        return
+    llm = LLMSimulado() if a.simulado else crear_llm()
     servicio = ServicioRiesgo()
     registro = Registro(SALIDA / ('registro_validacion_agente_simulado.jsonl' if a.simulado else 'registro_validacion_agente.jsonl'))
-    escenarios = [e for e in json.loads(ESCENARIOS.read_text(encoding='utf-8')) if not a.solo or e['id'] in a.solo]
-    filas = []
+    filas = dict(previo)
     for esc in escenarios:
-        r, detalle, entrada = evaluar(esc, llm, servicio, registro)
-        filas.append([esc['id'], date.today().isoformat(), esc['descripcion'], r, detalle])
+        try:
+            r, detalle, entrada = evaluar(esc, llm, servicio, registro)
+        except CuotaAgotada as e:
+            print(f'\n{e} Lo que falta se corre después con: python tests\\etapa3\\validar_agente.py --faltan')
+            break
+        filas[esc['id']] = dict(prueba=esc['id'], fecha=date.today().isoformat(), descripcion=esc['descripcion'],
+                                resultado=r, detalle=detalle)
+        guardar(ruta_csv, ids, filas)     # se guarda en cada escenario, así no se pierde lo ya corrido
         print(f"{esc['id']:>4}  {r:<9} {esc['descripcion']}" + ('' if r == 'pasó' else f'\n        -> {detalle}'))
-    SALIDA.mkdir(parents=True, exist_ok=True)
-    sufijo = '_simulado' if a.simulado else ''
-    with (SALIDA / f'registro_validacion{sufijo}.csv').open('w', newline='', encoding='utf-8') as f:
-        w = csv.writer(f)
-        w.writerow(['prueba', 'fecha', 'descripcion', 'resultado', 'detalle'])
-        w.writerows(filas)
-    n = {k: sum(1 for f in filas if f[3] == k) for k in ('pasó', 'falló', 'pendiente')}
-    print(f"\nResumen: {n['pasó']} pasaron, {n['falló']} fallaron, {n['pendiente']} pendientes. Registro en {SALIDA}")
+    n = {k: sum(1 for i in ids if filas.get(i, {}).get('resultado') == k) for k in ('pasó', 'falló', 'pendiente')}
+    n['sin correr'] = sum(1 for i in ids if i not in filas)
+    print(f"\nResumen: {n['pasó']} pasaron, {n['falló']} fallaron, {n['pendiente']} pendientes, {n['sin correr']} sin correr. Registro en {SALIDA}")
+    if getattr(llm, 'llamadas', None) is not None:
+        print(f'Peticiones hechas al modelo en esta corrida: {llm.llamadas}')
     if a.simulado:
         print('OJO: corrida con el modelo de lenguaje SIMULADO; no cuenta como evidencia del agente real.')
 

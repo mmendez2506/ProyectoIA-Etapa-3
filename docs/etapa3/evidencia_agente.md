@@ -6,7 +6,7 @@ Todo se corre desde la raíz del repo, con el `.venv` activo y la clave puesta e
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-$env:ANTHROPIC_API_KEY = "la-clave"
+$env:GEMINI_API_KEY = "la-clave"   # o ANTHROPIC_API_KEY si se usa Claude
 ```
 
 ## Validación
