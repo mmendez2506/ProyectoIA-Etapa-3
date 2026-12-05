@@ -1,0 +1,30 @@
+{
+ "principal": {
+  "estaticas": 55,
+  "dinamicas": 86,
+  "mejor": {
+   "conjunto": "mejor del Paso 5",
+   "modelo": "logística regularizada",
+   "auc": 0.7394,
+   "ic95": [
+    0.653,
+    0.822
+   ]
+  },
+  "pltr_reglas_usadas": 54
+ },
+ "nuevos": {
+  "estaticas": 55,
+  "dinamicas": 86,
+  "mejor": {
+   "conjunto": "mejor del Paso 5",
+   "modelo": "promedio logística + lightgbm",
+   "auc": 0.7695,
+   "ic95": [
+    0.729,
+    0.808
+   ]
+  },
+  "pltr_reglas_usadas": 15
+ }
+}

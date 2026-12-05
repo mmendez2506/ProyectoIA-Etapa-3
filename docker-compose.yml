@@ -1,0 +1,37 @@
+# Dos formas de uso (ver README, sección "Con Docker"):
+#   sin base:  docker compose run --rm proyecto python src/correr_todo.py --sin-base --rapido
+#   con base:  docker compose --profile base up -d db   (la primera vez importa el respaldo; tarda)
+services:
+  proyecto:
+    build: .
+    image: ia-morosidad:3.11
+    volumes:
+      - .:/proyecto
+    # Solo se abre en esta computadora: Jupyter va sin contraseña
+    ports:
+      - "127.0.0.1:8888:8888"
+    environment:
+      CELESTE_ML_URL: mysql+pymysql://ml_lector@db:3306/celeste_ml?charset=utf8mb4
+
+  db:
+    image: mariadb:11.5
+    profiles: ["base"]
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: celeste_ml
+    volumes:
+      # Pon en docker/respaldo/ el archivo celeste_ml_*.sql.gz: se importa solo la primera vez
+      - ./docker/respaldo:/respaldo:ro
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+      - celeste_ml_datos:/var/lib/mysql
+    # Puerto 3307 para no chocar con el MariaDB de WAMP
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      timeout: 10s
+      retries: 120
+
+volumes:
+  celeste_ml_datos:

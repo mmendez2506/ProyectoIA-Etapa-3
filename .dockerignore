@@ -1,0 +1,8 @@
+.venv/
+datos/
+resultados/
+notebooks/
+docker/
+catboost_info/
+paquete_datos_*.zip
+.git/

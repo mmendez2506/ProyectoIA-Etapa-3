@@ -1,0 +1,157 @@
+{
+ "plan": {
+  "congelado_el": "2026-11-04, antes de mirar cualquier foto de 2025-2026",
+  "regla_de_eleccion": "mayor AUC medio en los 4 bloques de 2023-2024 sobre el conjunto simple o el mejor del Paso 5, si supera a la logística del mismo conjunto con IC 95% que excluye el cero; si no, la logística sobre su mejor conjunto. TabPFN solo como comparación.",
+  "division_dinamica": "src/division_dinamica.py: tendencia, variabilidad, recencia y cambio son dinámicas; todo lo demás estático",
+  "particion": "entrenamiento: filas con desenlace terminado antes de 2025-01-01 y sin vendedores de la prueba; prueba: fotos desde 2025-01-01 con desenlace completo",
+  "principal": {
+   "grupos": "C+M+P",
+   "modelo": "logística regularizada",
+   "modelo_hipotesis": "logística regularizada",
+   "ventanas": "W=4 semanas, B=6, H=16, K=5, delta=30",
+   "auc_desarrollo": 0.7394,
+   "comparaciones": [
+    "mayoría (trivial)",
+    "aleatorio estratificado (trivial)",
+    "PLTR",
+    "lightgbm",
+    "catboost",
+    "promedio logística + lightgbm",
+    "TabPFN v2 (comparación)"
+   ]
+  },
+  "nuevos": {
+   "grupos": "I+N+D+M+P",
+   "modelo": "promedio logística + catboost",
+   "modelo_hipotesis": "promedio logística + catboost",
+   "ventanas": "foto en el día 14, H=16, delta=30; etiqueta: deuda sin pagar",
+   "auc_desarrollo": 0.7721,
+   "comparaciones": [
+    "logística regularizada",
+    "mayoría (trivial)",
+    "aleatorio estratificado (trivial)",
+    "PLTR",
+    "lightgbm",
+    "catboost",
+    "promedio logística + lightgbm",
+    "TabPFN v2 (comparación)"
+   ]
+  }
+ },
+ "estudios": {
+  "principal": {
+   "prueba": {
+    "filas": 1654,
+    "positivos": 68,
+    "vendedores": 217,
+    "vendedores_positivos": 41
+   },
+   "final": {
+    "modelo": "logística regularizada",
+    "grupos": "C+M+P",
+    "auc": 0.6555,
+    "ic95": [
+     0.5611,
+     0.745
+    ],
+    "ks": 0.2837,
+    "pr_auc": 0.1022,
+    "recall_20": 0.3529,
+    "precision_20": 0.0725,
+    "dentro_rango_literatura": false,
+    "auc_desarrollo": 0.7394
+   },
+   "hipotesis": [
+    {
+     "contra": "hipótesis: estática",
+     "modelo": "hipótesis: estática + dinámica",
+     "dif": -0.0235,
+     "ic_bajo": -0.0607,
+     "ic_alto": 0.01,
+     "excluye_cero": false
+    }
+   ],
+   "contra_logistica": [],
+   "equidad_brechas": {
+    "TPR": {
+     "antigüedad": 0.283,
+     "índice de desarrollo del cantón": 0.03
+    },
+    "FPR": {
+     "antigüedad": 0.313,
+     "índice de desarrollo del cantón": 0.007
+    },
+    "senalados": {
+     "antigüedad": 0.311,
+     "índice de desarrollo del cantón": 0.002
+    }
+   },
+   "coincidencia_top15_con_desarrollo": 0.154,
+   "dinero": {
+    "vendedores_senalados": 116,
+    "deuda_capturada_pct": 56.9,
+    "razon_deuda_ganancia": 0.03
+   }
+  },
+  "nuevos": {
+   "prueba": {
+    "filas": 418,
+    "positivos": 112,
+    "vendedores": 306,
+    "vendedores_positivos": 112
+   },
+   "final": {
+    "modelo": "promedio logística + catboost",
+    "grupos": "I+N+D+M+P",
+    "auc": 0.7816,
+    "ic95": [
+     0.7297,
+     0.8293
+    ],
+    "ks": 0.4407,
+    "pr_auc": 0.5941,
+    "recall_20": 0.4643,
+    "precision_20": 0.619,
+    "dentro_rango_literatura": true,
+    "auc_desarrollo": 0.7721
+   },
+   "hipotesis": [
+    {
+     "contra": "hipótesis: estática",
+     "modelo": "hipótesis: estática + dinámica",
+     "dif": -0.0137,
+     "ic_bajo": -0.0404,
+     "ic_alto": 0.0106,
+     "excluye_cero": false
+    }
+   ],
+   "contra_logistica": [
+    {
+     "contra": "logística regularizada",
+     "modelo": "FINAL: promedio logística + catboost",
+     "dif": 0.0134,
+     "ic_bajo": -0.0039,
+     "ic_alto": 0.0328,
+     "excluye_cero": false
+    }
+   ],
+   "equidad_brechas": {
+    "TPR": {
+     "índice de desarrollo del cantón": 0.354
+    },
+    "FPR": {
+     "índice de desarrollo del cantón": 0.02
+    },
+    "senalados": {
+     "índice de desarrollo del cantón": 0.099
+    }
+   },
+   "coincidencia_top15_con_desarrollo": 0.25,
+   "dinero": {
+    "vendedores_senalados": 84,
+    "deuda_capturada_pct": 41.8,
+    "razon_deuda_ganancia": 0.407
+   }
+  }
+ }
+}

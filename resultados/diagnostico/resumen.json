@@ -1,0 +1,70 @@
+{
+ "principal": {
+  "sobreajuste": {
+   "auc_train_final": 0.797,
+   "auc_val_final": 0.7394,
+   "brecha": 0.0576,
+   "mejora_ultimo_tramo": 0.0524,
+   "lectura_pendiente": "más datos aún ayudarían",
+   "veredicto": "ajuste razonable (brecha moderada)"
+  },
+  "errores": {
+   "conteo": {
+    "verdadero negativo": 1720,
+    "falso positivo": 387,
+    "verdadero positivo": 54,
+    "falso negativo": 44
+   },
+   "pct_con_deuda_previa_falso positivo": 0.127,
+   "pct_con_deuda_previa_falso negativo": 0.114,
+   "pct_con_deuda_previa_verdadero positivo": 0.056,
+   "antiguedad_mediana_falso positivo": 124.0,
+   "antiguedad_mediana_falso negativo": 119.0,
+   "antiguedad_mediana_verdadero positivo": 69.5,
+   "antiguedad_mediana_verdadero negativo": 395.5,
+   "vendedores_con_FP_en_2+_fotos": 84
+  },
+  "costo_busqueda": {
+   "segundos_un_ajuste_base": 0.03,
+   "segundos_un_ajuste_mas_costoso": 0.11,
+   "combinaciones_espacio": 2304,
+   "combinaciones_evaluadas": 40,
+   "ajustes_por_combinacion": "4 bloques (cada combinación se evalúa en los 4 bloques)",
+   "cota_superior_segundos": 17.6
+  }
+ },
+ "nuevos": {
+  "sobreajuste": {
+   "auc_train_final": 0.9483,
+   "auc_val_final": 0.7721,
+   "brecha": 0.1762,
+   "mejora_ultimo_tramo": 0.0335,
+   "lectura_pendiente": "más datos aún ayudarían",
+   "veredicto": "sobreajuste (brecha grande entre entrenamiento y validación)"
+  },
+  "errores": {
+   "conteo": {
+    "verdadero negativo": 443,
+    "falso negativo": 107,
+    "falso positivo": 68,
+    "verdadero positivo": 68
+   },
+   "pct_con_deuda_previa_falso positivo": 0.0,
+   "pct_con_deuda_previa_falso negativo": 0.009,
+   "pct_con_deuda_previa_verdadero positivo": 0.0,
+   "antiguedad_mediana_falso positivo": 14.0,
+   "antiguedad_mediana_falso negativo": 14.0,
+   "antiguedad_mediana_verdadero positivo": 14.0,
+   "antiguedad_mediana_verdadero negativo": 14.0,
+   "vendedores_con_FP_en_2+_fotos": 1
+  },
+  "costo_busqueda": {
+   "segundos_un_ajuste_base": 0.04,
+   "segundos_un_ajuste_mas_costoso": 0.13,
+   "combinaciones_espacio": 2304,
+   "combinaciones_evaluadas": 40,
+   "ajustes_por_combinacion": "4 bloques (cada combinación se evalúa en los 4 bloques)",
+   "cota_superior_segundos": 21.6
+  }
+ }
+}

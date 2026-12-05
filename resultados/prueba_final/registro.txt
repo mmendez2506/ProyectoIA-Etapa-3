@@ -1,0 +1,86 @@
+== principal: entrenamiento 1676 filas (148 positivos) | prueba 1654 filas, 68 positivos, 217 vendedores, t0 de 2025-01-01 a 2026-05-01
+   FINAL: logística regularizada: AUC 0.6555  (12s)
+   mayoría (trivial): AUC 0.5  (12s)
+   aleatorio estratificado (trivial): AUC 0.4795  (12s)
+   PLTR: AUC 0.6159  (13s)
+   lightgbm: AUC 0.6256  (13s)
+   catboost: AUC 0.6214  (18s)
+   promedio logística + lightgbm: AUC 0.6588  (18s)
+   TabPFN v2 (comparación): AUC 0.648  (140s)
+   hipótesis: estática: AUC 0.6459  (140s)
+   hipótesis: estática + dinámica: AUC 0.6223  (141s)
+                           modelo  n_variables    auc     ks  pr_auc  recall_20  precision_20  brier  prevalencia  ic_bajo  ic_alto
+    FINAL: logística regularizada           38 0.6555 0.2837  0.1022     0.3529        0.0725 0.1273       0.0411   0.5611   0.7450
+                mayoría (trivial)           38 0.5000 0.1967  0.0411     0.0441        0.0091 0.0411       0.0411   0.5000   0.5000
+aleatorio estratificado (trivial)           38 0.4795 0.1352  0.0401     0.1912        0.0393 0.0612       0.0411   0.4250   0.5315
+                             PLTR           38 0.6159 0.2236  0.0745     0.3088        0.0634 0.1402       0.0411   0.5232   0.7046
+                         lightgbm           38 0.6256 0.2118  0.0697     0.3235        0.0665 0.0417       0.0411   0.5431   0.7101
+                         catboost           38 0.6214 0.1831  0.0692     0.3529        0.0725 0.0642       0.0411   0.5411   0.7049
+    promedio logística + lightgbm           38 0.6588 0.2847  0.0828     0.3529        0.0725 0.3031       0.0411   0.5761   0.7425
+          TabPFN v2 (comparación)           38 0.6480 0.2503  0.0684     0.3676        0.0755 0.0401       0.0411   0.5597   0.7309
+              hipótesis: estática           55 0.6459 0.2455  0.0754     0.3971        0.0816 0.1456       0.0411   0.5525   0.7343
+   hipótesis: estática + dinámica          141 0.6223 0.2555  0.0878     0.3676        0.0755 0.1465       0.0411   0.5246   0.7089
+                           contra                         modelo     dif  ic_bajo  ic_alto  excluye_cero
+              hipótesis: estática hipótesis: estática + dinámica -0.0235  -0.0607   0.0100         False
+                mayoría (trivial)  FINAL: logística regularizada  0.1555   0.0611   0.2450          True
+aleatorio estratificado (trivial)  FINAL: logística regularizada  0.1761   0.0717   0.2776          True
+                             PLTR  FINAL: logística regularizada  0.0397  -0.0212   0.0971         False
+                         lightgbm  FINAL: logística regularizada  0.0299  -0.0555   0.1213         False
+                         catboost  FINAL: logística regularizada  0.0341  -0.0425   0.1131         False
+    promedio logística + lightgbm  FINAL: logística regularizada -0.0032  -0.0445   0.0404         False
+          TabPFN v2 (comparación)  FINAL: logística regularizada  0.0076  -0.0824   0.1037         False
+                       variable            grupo  filas  positivos  tasa_real  senalados   TPR   FPR
+índice de desarrollo del cantón menor desarrollo   1174         58      0.049      0.197 0.345 0.189
+índice de desarrollo del cantón mayor desarrollo    391          8      0.020      0.199 0.375 0.196
+                     antigüedad            mayor    989         27      0.027      0.116 0.370 0.109
+                     antigüedad            menor    255         18      0.071      0.427 0.500 0.422
+                     antigüedad            media    410         23      0.056      0.261 0.217 0.264 
+                                    TPR    FPR  senalados
+variable                                                
+antigüedad                       0.283  0.313      0.311
+índice de desarrollo del cantón  0.030  0.007      0.002
+{"prueba": {"filas": 1654, "positivos": 68, "vendedores": 217, "vendedores_positivos": 41}, "final": {"modelo": "logística regularizada", "grupos": "C+M+P", "auc": 0.6555, "ic95": [0.5611, 0.745], "ks": 0.2837, "pr_auc": 0.1022, "recall_20": 0.3529, "precision_20": 0.0725, "dentro_rango_literatura": false, "auc_desarrollo": 0.7394}, "hipotesis": [{"contra": "hipótesis: estática", "modelo": "hipótesis: estática + dinámica", "dif": -0.0235, "ic_bajo": -0.0607, "ic_alto": 0.01, "excluye_cero": false}], "contra_logistica": [], "equidad_brechas": {"TPR": {"antigüedad": 0.283, "índice de desarrollo del cantón": 0.03}, "FPR": {"antigüedad": 0.313, "índice de desarrollo del cantón": 0.007}, "senalados": {"antigüedad": 0.311, "índice de desarrollo del cantón": 0.002}}, "coincidencia_top15_con_desarrollo": 0.154, "dinero": {"vendedores_senalados": 116, "deuda_capturada_pct": 56.9, "razon_deuda_ganancia": 0.03}}
+== nuevos: entrenamiento 897 filas (239 positivos) | prueba 418 filas, 112 positivos, 306 vendedores, t0 de 2025-01-04 a 2026-05-22
+   FINAL: promedio logística + catboost: AUC 0.7816  (161s)
+   logística regularizada: AUC 0.7682  (161s)
+   mayoría (trivial): AUC 0.5  (161s)
+   aleatorio estratificado (trivial): AUC 0.4497  (161s)
+   PLTR: AUC 0.7642  (162s)
+   lightgbm: AUC 0.7654  (162s)
+   catboost: AUC 0.7672  (167s)
+   promedio logística + lightgbm: AUC 0.7802  (168s)
+   TabPFN v2 (comparación): AUC 0.7679  (232s)
+   hipótesis: estática: AUC 0.7794  (236s)
+   hipótesis: estática + dinámica: AUC 0.7657  (245s)
+                              modelo  n_variables    auc     ks  pr_auc  recall_20  precision_20  brier  prevalencia  ic_bajo  ic_alto
+FINAL: promedio logística + catboost           65 0.7816 0.4407  0.5941     0.4643        0.6190 0.2216       0.2679   0.7297   0.8293
+              logística regularizada           65 0.7682 0.4217  0.5903     0.4375        0.5833 0.1925       0.2679   0.7138   0.8175
+                   mayoría (trivial)           65 0.5000 0.1141  0.2679     0.1696        0.2262 0.2679       0.2679   0.5000   0.5000
+   aleatorio estratificado (trivial)           65 0.4497 0.1311  0.2487     0.1875        0.2500 0.2478       0.2679   0.3922   0.5096
+                                PLTR           65 0.7642 0.4182  0.5812     0.4286        0.5714 0.1903       0.2679   0.7109   0.8137
+                            lightgbm           65 0.7654 0.3885  0.5711     0.4554        0.6071 0.1592       0.2679   0.7123   0.8144
+                            catboost           65 0.7672 0.4245  0.5501     0.4464        0.5952 0.1686       0.2679   0.7161   0.8150
+       promedio logística + lightgbm           65 0.7802 0.4433  0.6090     0.4643        0.6190 0.2225       0.2679   0.7274   0.8287
+             TabPFN v2 (comparación)           65 0.7679 0.3966  0.6032     0.4464        0.5952 0.1591       0.2679   0.7144   0.8170
+                 hipótesis: estática           55 0.7794 0.4187  0.5812     0.4554        0.6071 0.2220       0.2679   0.7295   0.8281
+      hipótesis: estática + dinámica          141 0.7657 0.3859  0.5790     0.4196        0.5595 0.2265       0.2679   0.7141   0.8149
+                           contra                               modelo     dif  ic_bajo  ic_alto  excluye_cero
+           logística regularizada FINAL: promedio logística + catboost  0.0134  -0.0039   0.0328         False
+              hipótesis: estática       hipótesis: estática + dinámica -0.0137  -0.0404   0.0106         False
+                mayoría (trivial) FINAL: promedio logística + catboost  0.2816   0.2297   0.3293          True
+aleatorio estratificado (trivial) FINAL: promedio logística + catboost  0.3319   0.2625   0.4066          True
+                             PLTR FINAL: promedio logística + catboost  0.0174  -0.0059   0.0407         False
+                         lightgbm FINAL: promedio logística + catboost  0.0162  -0.0084   0.0390         False
+                         catboost FINAL: promedio logística + catboost  0.0143  -0.0042   0.0333         False
+    promedio logística + lightgbm FINAL: promedio logística + catboost  0.0014  -0.0102   0.0126         False
+          TabPFN v2 (comparación) FINAL: promedio logística + catboost  0.0137  -0.0070   0.0343         False
+                       variable            grupo  filas  positivos  tasa_real  senalados   TPR   FPR
+índice de desarrollo del cantón mayor desarrollo    108         28      0.259      0.157 0.286 0.112
+índice de desarrollo del cantón menor desarrollo    168         50      0.298      0.256 0.640 0.093
+índice de desarrollo del cantón            medio    131         34      0.260      0.176 0.353 0.113 
+                                    TPR   FPR  senalados
+variable                                               
+índice de desarrollo del cantón  0.354  0.02      0.099
+{"prueba": {"filas": 418, "positivos": 112, "vendedores": 306, "vendedores_positivos": 112}, "final": {"modelo": "promedio logística + catboost", "grupos": "I+N+D+M+P", "auc": 0.7816, "ic95": [0.7297, 0.8293], "ks": 0.4407, "pr_auc": 0.5941, "recall_20": 0.4643, "precision_20": 0.619, "dentro_rango_literatura": true, "auc_desarrollo": 0.7721}, "hipotesis": [{"contra": "hipótesis: estática", "modelo": "hipótesis: estática + dinámica", "dif": -0.0137, "ic_bajo": -0.0404, "ic_alto": 0.0106, "excluye_cero": false}], "contra_logistica": [{"contra": "logística regularizada", "modelo": "FINAL: promedio logística + catboost", "dif": 0.0134, "ic_bajo": -0.0039, "ic_alto": 0.0328, "excluye_cero": false}], "equidad_brechas": {"TPR": {"índice de desarrollo del cantón": 0.354}, "FPR": {"índice de desarrollo del cantón": 0.02}, "senalados": {"índice de desarrollo del cantón": 0.099}}, "coincidencia_top15_con_desarrollo": 0.25, "dinero": {"vendedores_senalados": 84, "deuda_capturada_pct": 41.8, "razon_deuda_ganancia": 0.407}}
+LISTO 258
+salida=0

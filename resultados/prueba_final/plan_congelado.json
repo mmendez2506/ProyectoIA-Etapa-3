@@ -1,0 +1,39 @@
+{
+ "congelado_el": "2026-11-04, antes de mirar cualquier foto de 2025-2026",
+ "regla_de_eleccion": "mayor AUC medio en los 4 bloques de 2023-2024 sobre el conjunto simple o el mejor del Paso 5, si supera a la logística del mismo conjunto con IC 95% que excluye el cero; si no, la logística sobre su mejor conjunto. TabPFN solo como comparación.",
+ "division_dinamica": "src/division_dinamica.py: tendencia, variabilidad, recencia y cambio son dinámicas; todo lo demás estático",
+ "particion": "entrenamiento: filas con desenlace terminado antes de 2025-01-01 y sin vendedores de la prueba; prueba: fotos desde 2025-01-01 con desenlace completo",
+ "principal": {
+  "grupos": "C+M+P",
+  "modelo": "logística regularizada",
+  "modelo_hipotesis": "logística regularizada",
+  "ventanas": "W=4 semanas, B=6, H=16, K=5, delta=30",
+  "auc_desarrollo": 0.7394,
+  "comparaciones": [
+   "mayoría (trivial)",
+   "aleatorio estratificado (trivial)",
+   "PLTR",
+   "lightgbm",
+   "catboost",
+   "promedio logística + lightgbm",
+   "TabPFN v2 (comparación)"
+  ]
+ },
+ "nuevos": {
+  "grupos": "I+N+D+M+P",
+  "modelo": "promedio logística + catboost",
+  "modelo_hipotesis": "promedio logística + catboost",
+  "ventanas": "foto en el día 14, H=16, delta=30; etiqueta: deuda sin pagar",
+  "auc_desarrollo": 0.7721,
+  "comparaciones": [
+   "logística regularizada",
+   "mayoría (trivial)",
+   "aleatorio estratificado (trivial)",
+   "PLTR",
+   "lightgbm",
+   "catboost",
+   "promedio logística + lightgbm",
+   "TabPFN v2 (comparación)"
+  ]
+ }
+}

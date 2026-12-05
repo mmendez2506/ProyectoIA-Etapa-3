@@ -1,0 +1,16 @@
+.venv/
+datos/
+__pycache__/
+.ipynb_checkpoints/
+*.parquet
+*.csv
+*.xlsx
+catboost_info/
+paquete_datos_*.zip
+resultados/registros/
+docker/respaldo/*
+!docker/respaldo/.gitkeep
+
+# Documentos de contexto, respaldo de la base y paquete de datos: nunca van en git
+contex/
+CLAUDE.MD

@@ -1,0 +1,88 @@
+== principal: mejor logistica C+M+P AUC 0.739
+{"mejor": {"grupos": "C+M+P", "modelo": "logistica", "auc_5sem": 0.7394, "ic95": [0.653, 0.822]}, "simple": {"grupos": "C+M", "modelo": "logistica", "auc": 0.7288, "n_variables": 22, "error_estandar": 0.0431}}
+            contra                       conjunto     dif  ic_bajo  ic_alto
+          estática         solo contexto e índice  0.0115  -0.0739   0.0943
+          estática                     + dinámica -0.0229  -0.0771   0.0375
+          estática            + dinámica y dinero  0.0193  -0.0472   0.0922
+          estática estática + dinero sin dinámica  0.0302  -0.0284   0.0945
+          estática         + producto y operación  0.0217  -0.0556   0.1057
+          estática                           todo  0.0127  -0.0669   0.1020
+          estática             mejor del tamizaje  0.0723  -0.0081   0.1644
+          estática         más simple equivalente  0.0669  -0.0034   0.1486
+  logística (todo)                     lgb (todo) -0.0558  -0.1237   0.0166
+estática logística           + dinámica logística -0.0034  -0.0420   0.0328
+{'etiquetas_barajadas_media': 0.504, 'etiquetas_barajadas_rango': [np.float64(0.471), np.float64(0.544)], 'solo_ruido': np.float64(0.478)}
+           modelo    auc
+    random forest 0.6468
+          xgboost 0.6617
+logística C=0.005 0.6976
+ logística C=0.01 0.7110
+ logística C=0.05 0.7288
+  logística C=0.2 0.7318
+    logística C=1 0.7312 {'mejor_auc': np.float64(0.6805), 'mediana_auc': np.float64(0.6505), 'peor_auc': np.float64(0.6224), 'params': {'n_estimators': 200, 'learning_rate': 0.05, 'num_leaves': 3, 'min_child_samples': 50, 'colsample_bytree': 0.5, 'reg_lambda': 1.0, 'subsample': 0.8, 'subsample_freq': 1}}
+                         media  signo
+C_antiguedad            0.3851  -0.66
+M_saldo_medio_rel       0.2347   0.28
+M_pago_rel              0.1775  -0.71
+M_saldo_max_rel         0.1657   0.02
+M_dias_saldo_pos        0.1558   0.92
+M_cobertura             0.1513  -0.82
+M_pendiente_saldo_rel   0.1280   0.67
+C_mes_cos               0.1270   0.25
+M_intervalo_pago_max    0.1207  -0.60
+M_dias_desde_pago       0.1131  -0.64
+M_saldo_rel             0.1057   0.55
+M_envio_premios_rel     0.0703   0.45
+M_utilidad_neg_dias     0.0584  -0.91
+M_intervalo_pago_medio  0.0540  -0.14
+C_mes_sen               0.0475  -0.22 {'spearman_rangos': 0.843, 'jaccard_top15': 0.838}
+-- principal listo, 252s
+== nuevos: mejor lgb I+N+D+M+P AUC 0.759
+{"mejor": {"grupos": "I+N+D+M+P", "modelo": "lgb", "auc_5sem": 0.7598, "ic95": [0.718, 0.797]}, "simple": {"grupos": "I+M", "modelo": "logistica", "auc": 0.7462, "n_variables": 25, "error_estandar": 0.0202}}
+            contra                       conjunto     dif  ic_bajo  ic_alto
+          estática         solo contexto e índice -0.0586  -0.1157  -0.0047
+          estática                     + dinámica  0.0224   0.0020   0.0431
+          estática            + dinámica y dinero  0.0981   0.0577   0.1384
+          estática estática + dinero sin dinámica  0.0921   0.0534   0.1304
+          estática         + producto y operación  0.1037   0.0615   0.1477
+          estática                           todo  0.0857   0.0402   0.1289
+          estática             mejor del tamizaje  0.1074   0.0636   0.1511
+          estática         más simple equivalente  0.0764   0.0206   0.1303
+  logística (todo)                     lgb (todo) -0.0039  -0.0436   0.0356
+estática logística           + dinámica logística  0.0135  -0.0055   0.0343
+{'etiquetas_barajadas_media': 0.493, 'etiquetas_barajadas_rango': [np.float64(0.465), np.float64(0.512)], 'solo_ruido': np.float64(0.541)}
+           modelo    auc
+    random forest 0.7349
+          xgboost 0.7181
+logística C=0.005 0.7225
+ logística C=0.01 0.7348
+ logística C=0.05 0.7462
+  logística C=0.2 0.7481
+    logística C=1 0.7464 {'mejor_auc': np.float64(0.7315), 'mediana_auc': np.float64(0.7176), 'peor_auc': np.float64(0.6867), 'params': {'n_estimators': 800, 'learning_rate': 0.01, 'num_leaves': 7, 'min_child_samples': 25, 'colsample_bytree': 0.5, 'reg_lambda': 1.0, 'subsample': 0.8, 'subsample_freq': 1}}
+                         media  signo
+M_pendiente_saldo_rel   0.4499   0.57
+M_pago_rel              0.2793  -0.84
+M_intervalo_pago_medio  0.2276   0.41
+M_saldo_rel             0.2104   0.70
+M_utilidad_neg_dias     0.1893   0.92
+M_dias_saldo_pos        0.1443   0.95
+I_salud                 0.1356  -0.82
+M_saldo_medio_rel       0.0990  -0.52
+M_log_n_pagos           0.0936   0.89
+I_participacion         0.0867   0.30
+M_saldo_max_rel         0.0701  -0.70
+M_intervalo_pago_max    0.0688  -0.57
+M_envio_premios_rel     0.0644  -0.48
+M_dias_desde_pago       0.0640  -0.89
+M_cobertura             0.0576  -0.60 {'spearman_rangos': 0.911, 'jaccard_top15': 0.882}
+-- nuevos listo, 472s
+{'B': 6, 'H': 16, 'filas': 3256, 'positivos': 155, 'vendedores_pos': 80, 'auc': np.float64(0.7288), 'recall_20': np.float64(0.432), 'precision_20': np.float64(0.095), 'prevalencia': np.float64(0.044)}
+{'B': 4, 'H': 16, 'filas': 3487, 'positivos': 186, 'vendedores_pos': 94, 'auc': np.float64(0.7333), 'recall_20': np.float64(0.451), 'precision_20': np.float64(0.111), 'prevalencia': np.float64(0.048)}
+{'B': 7, 'H': 16, 'filas': 3162, 'positivos': 144, 'vendedores_pos': 72, 'auc': np.float64(0.7413), 'recall_20': np.float64(0.484), 'precision_20': np.float64(0.102), 'prevalencia': np.float64(0.042)}
+{'B': 9, 'H': 16, 'filas': 2893, 'positivos': 118, 'vendedores_pos': 59, 'auc': np.float64(0.6888), 'recall_20': np.float64(0.434), 'precision_20': np.float64(0.081), 'prevalencia': np.float64(0.036)}
+{'B': 2, 'H': 16, 'filas': 3872, 'positivos': 237, 'vendedores_pos': 124, 'auc': np.float64(0.7524), 'recall_20': np.float64(0.429), 'precision_20': np.float64(0.127), 'prevalencia': np.float64(0.058)}
+{'B': 0, 'H': 16, 'filas': 4067, 'positivos': 287, 'vendedores_pos': 161, 'auc': np.float64(0.8014), 'recall_20': np.float64(0.618), 'precision_20': np.float64(0.208), 'prevalencia': np.float64(0.067)}
+{'B': 6, 'H': 8, 'filas': 3256, 'positivos': 74, 'vendedores_pos': 66, 'auc': np.float64(0.7687), 'recall_20': np.float64(0.559), 'precision_20': np.float64(0.057), 'prevalencia': np.float64(0.021)}
+{'B': 6, 'H': 12, 'filas': 3256, 'positivos': 121, 'vendedores_pos': 76, 'auc': np.float64(0.7256), 'recall_20': np.float64(0.414), 'precision_20': np.float64(0.074), 'prevalencia': np.float64(0.035)}
+LISTO 563.0894811153412
+salida=0

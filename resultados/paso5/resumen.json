@@ -1,0 +1,92 @@
+{
+ "principal": {
+  "mejor": {
+   "grupos": "C+M+P",
+   "modelo": "logistica",
+   "auc_5sem": 0.7394,
+   "ic95": [
+    0.653,
+    0.822
+   ]
+  },
+  "simple": {
+   "grupos": "C+M",
+   "modelo": "logistica",
+   "auc": 0.7288,
+   "n_variables": 22,
+   "error_estandar": 0.0431
+  },
+  "control_negativo": {
+   "etiquetas_barajadas_media": 0.504,
+   "etiquetas_barajadas_rango": [
+    0.471,
+    0.544
+   ],
+   "solo_ruido": 0.478
+  },
+  "busqueda": {
+   "mejor_auc": 0.6805,
+   "mediana_auc": 0.6505,
+   "peor_auc": 0.6224,
+   "params": {
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "num_leaves": 3,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1.0,
+    "subsample": 0.8,
+    "subsample_freq": 1
+   }
+  },
+  "estabilidad": {
+   "spearman_rangos": 0.843,
+   "jaccard_top15": 0.838
+  }
+ },
+ "nuevos": {
+  "mejor": {
+   "grupos": "I+N+D+M+P",
+   "modelo": "lgb",
+   "auc_5sem": 0.7598,
+   "ic95": [
+    0.718,
+    0.797
+   ]
+  },
+  "simple": {
+   "grupos": "I+M",
+   "modelo": "logistica",
+   "auc": 0.7462,
+   "n_variables": 25,
+   "error_estandar": 0.0202
+  },
+  "control_negativo": {
+   "etiquetas_barajadas_media": 0.493,
+   "etiquetas_barajadas_rango": [
+    0.465,
+    0.512
+   ],
+   "solo_ruido": 0.541
+  },
+  "busqueda": {
+   "mejor_auc": 0.7315,
+   "mediana_auc": 0.7176,
+   "peor_auc": 0.6867,
+   "params": {
+    "n_estimators": 800,
+    "learning_rate": 0.01,
+    "num_leaves": 7,
+    "min_child_samples": 25,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 1.0,
+    "subsample": 0.8,
+    "subsample_freq": 1
+   }
+  },
+  "estabilidad": {
+   "spearman_rangos": 0.911,
+   "jaccard_top15": 0.882
+  }
+ }
+}

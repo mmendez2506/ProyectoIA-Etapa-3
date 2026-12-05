@@ -1,0 +1,567 @@
+{
+ "principal": {
+  "modelo": "logística regularizada",
+  "grupos": "C+M+P",
+  "unidad_shap": "log-odds",
+  "filas_explicadas": 2205,
+  "auc_medio_bloques": 0.7394,
+  "top15": [
+   {
+    "variable": "C_antiguedad",
+    "grupo": "contexto",
+    "shap_abs_medio": 0.76783,
+    "signo": -0.95
+   },
+   {
+    "variable": "M_dias_prestamo",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.3124,
+    "signo": -0.7
+   },
+   {
+    "variable": "M_log_n_pagos",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.30174,
+    "signo": 0.9
+   },
+   {
+    "variable": "C_primer_tramo",
+    "grupo": "contexto",
+    "shap_abs_medio": 0.26316,
+    "signo": 0.93
+   },
+   {
+    "variable": "M_saldo_medio_rel",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.25948,
+    "signo": 0.65
+   },
+   {
+    "variable": "P_h_medio_pct",
+    "grupo": "producto y horario",
+    "shap_abs_medio": 0.25912,
+    "signo": 0.97
+   },
+   {
+    "variable": "P_reventado_rel",
+    "grupo": "producto y horario",
+    "shap_abs_medio": 0.21848,
+    "signo": -0.48
+   },
+   {
+    "variable": "M_tuvo_deuda_antes",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.20603,
+    "signo": 0.97
+   },
+   {
+    "variable": "M_libro_rel",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.19679,
+    "signo": -0.54
+   },
+   {
+    "variable": "M_cobertura",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.19467,
+    "signo": -0.9
+   },
+   {
+    "variable": "M_pago_rel",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.19394,
+    "signo": -0.69
+   },
+   {
+    "variable": "P_otros_productos_rel",
+    "grupo": "producto y horario",
+    "shap_abs_medio": 0.19308,
+    "signo": -0.36
+   },
+   {
+    "variable": "P_entropia_franja",
+    "grupo": "producto y horario",
+    "shap_abs_medio": 0.18478,
+    "signo": 0.89
+   },
+   {
+    "variable": "P_sorteos_por_dia",
+    "grupo": "producto y horario",
+    "shap_abs_medio": 0.17654,
+    "signo": 0.93
+   },
+   {
+    "variable": "P_cr_pct",
+    "grupo": "producto y horario",
+    "shap_abs_medio": 0.17303,
+    "signo": 0.95
+   }
+  ],
+  "peso_por_grupo": {
+   "dinero": 0.481,
+   "producto y horario": 0.326,
+   "contexto": 0.193
+  },
+  "peso_por_tipo": {
+   "dinamicas": 0.106,
+   "estaticas": 0.894,
+   "por_clase": {
+    "estática": 0.894,
+    "recencia": 0.023,
+    "tendencia": 0.035,
+    "variabilidad": 0.048
+   },
+   "variables_dinamicas": [
+    {
+     "variable": "M_intervalo_pago_medio",
+     "clase": "variabilidad",
+     "puesto": 19,
+     "peso": 0.0268
+    },
+    {
+     "variable": "M_dias_desde_pago",
+     "clase": "recencia",
+     "puesto": 21,
+     "peso": 0.0228
+    },
+    {
+     "variable": "M_intervalo_pago_max",
+     "clase": "variabilidad",
+     "puesto": 22,
+     "peso": 0.0216
+    },
+    {
+     "variable": "M_pendiente_saldo_rel",
+     "clase": "tendencia",
+     "puesto": 25,
+     "peso": 0.0189
+    },
+    {
+     "variable": "P_cambio_mezcla",
+     "clase": "tendencia",
+     "puesto": 27,
+     "peso": 0.0163
+    }
+   ]
+  },
+  "estabilidad_entre_bloques": {
+   "spearman_rangos": 0.499,
+   "jaccard_top15": 0.413
+  },
+  "casos": {
+   "A": {
+    "tipo": "verdadero positivo",
+    "bloque": "2023-S2",
+    "puntaje": 0.949,
+    "principales": [
+     {
+      "variable": "M_log_n_pagos",
+      "valor": 0.0,
+      "shap": -1.2344
+     },
+     {
+      "variable": "M_cobertura",
+      "valor": 0.0,
+      "shap": 1.1071
+     },
+     {
+      "variable": "M_dias_saldo_pos",
+      "valor": 1.0,
+      "shap": 0.8102
+     },
+     {
+      "variable": "P_h_medio_pct",
+      "valor": 0.4463,
+      "shap": 0.7223
+     },
+     {
+      "variable": "M_intervalo_pago_max",
+      "valor": 28.0,
+      "shap": -0.5946
+     }
+    ]
+   },
+   "B": {
+    "tipo": "falso positivo",
+    "bloque": "2023-S1",
+    "puntaje": 0.9543,
+    "principales": [
+     {
+      "variable": "P_cambio_mezcla",
+      "valor": null,
+      "shap": 1.7001
+     },
+     {
+      "variable": "M_dias_saldo_pos",
+      "valor": 1.0,
+      "shap": 0.7559
+     },
+     {
+      "variable": "M_saldo_medio_rel",
+      "valor": 0.322,
+      "shap": 0.682
+     },
+     {
+      "variable": "M_saldo_max_rel",
+      "valor": 0.5892,
+      "shap": 0.5683
+     },
+     {
+      "variable": "M_pendiente_saldo_rel",
+      "valor": -0.1485,
+      "shap": -0.3119
+     }
+    ]
+   }
+  }
+ },
+ "nuevos": {
+  "modelo": "promedio de rangos logística + catboost (5 semillas)",
+  "grupos": "I+N+D+M+P",
+  "unidad_shap": "puntos de rango (0 a 1)",
+  "filas_explicadas": 686,
+  "auc_medio_bloques": 0.7721,
+  "top15": [
+   {
+    "variable": "M_pendiente_saldo_rel",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.0802,
+    "signo": 0.69
+   },
+   {
+    "variable": "M_saldo_rel",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.04439,
+    "signo": 0.72
+   },
+   {
+    "variable": "M_intervalo_pago_max",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.04405,
+    "signo": 0.83
+   },
+   {
+    "variable": "N_tasa_comision",
+    "grupo": "niveles",
+    "shap_abs_medio": 0.03502,
+    "signo": 0.77
+   },
+   {
+    "variable": "M_utilidad_neg_dias",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.03091,
+    "signo": 0.84
+   },
+   {
+    "variable": "N_log_tiquete_medio",
+    "grupo": "niveles",
+    "shap_abs_medio": 0.0298,
+    "signo": 0.78
+   },
+   {
+    "variable": "M_intervalo_pago_medio",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.0294,
+    "signo": -0.0
+   },
+   {
+    "variable": "M_pago_rel",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.02816,
+    "signo": -0.84
+   },
+   {
+    "variable": "I_salud",
+    "grupo": "índice social",
+    "shap_abs_medio": 0.02721,
+    "signo": -0.93
+   },
+   {
+    "variable": "M_dias_prestamo",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.02714,
+    "signo": 0.7
+   },
+   {
+    "variable": "M_dias_saldo_pos",
+    "grupo": "dinero",
+    "shap_abs_medio": 0.02513,
+    "signo": 0.9
+   },
+   {
+    "variable": "P_entropia_franja",
+    "grupo": "producto y horario",
+    "shap_abs_medio": 0.02387,
+    "signo": 0.88
+   },
+   {
+    "variable": "N_log_venta_dia_activo",
+    "grupo": "niveles",
+    "shap_abs_medio": 0.02233,
+    "signo": 0.88
+   },
+   {
+    "variable": "I_economico",
+    "grupo": "índice social",
+    "shap_abs_medio": 0.02139,
+    "signo": 0.76
+   },
+   {
+    "variable": "D_premio_racha",
+    "grupo": "dinámica",
+    "shap_abs_medio": 0.01939,
+    "signo": 0.79
+   }
+  ],
+  "peso_por_grupo": {
+   "dinero": 0.439,
+   "producto y horario": 0.165,
+   "niveles": 0.157,
+   "dinámica": 0.153,
+   "índice social": 0.087
+  },
+  "peso_por_tipo": {
+   "dinamicas": 0.326,
+   "estaticas": 0.674,
+   "por_clase": {
+    "cambio": 0.0,
+    "estática": 0.674,
+    "recencia": 0.03,
+    "tendencia": 0.151,
+    "variabilidad": 0.144
+   },
+   "variables_dinamicas": [
+    {
+     "variable": "M_pendiente_saldo_rel",
+     "clase": "tendencia",
+     "puesto": 1,
+     "peso": 0.0846
+    },
+    {
+     "variable": "M_intervalo_pago_max",
+     "clase": "variabilidad",
+     "puesto": 3,
+     "peso": 0.0465
+    },
+    {
+     "variable": "M_intervalo_pago_medio",
+     "clase": "variabilidad",
+     "puesto": 7,
+     "peso": 0.031
+    },
+    {
+     "variable": "D_premio_racha",
+     "clase": "tendencia",
+     "puesto": 15,
+     "peso": 0.0205
+    },
+    {
+     "variable": "D_dias_desde_venta",
+     "clase": "recencia",
+     "puesto": 21,
+     "peso": 0.0174
+    },
+    {
+     "variable": "D_pico_pct",
+     "clase": "variabilidad",
+     "puesto": 22,
+     "peso": 0.017
+    },
+    {
+     "variable": "D_cv_dia",
+     "clase": "variabilidad",
+     "puesto": 27,
+     "peso": 0.0132
+    },
+    {
+     "variable": "D_cv_semana",
+     "clase": "variabilidad",
+     "puesto": 28,
+     "peso": 0.0131
+    },
+    {
+     "variable": "D_pausa_media",
+     "clase": "variabilidad",
+     "puesto": 32,
+     "peso": 0.0125
+    },
+    {
+     "variable": "D_pendiente_actividad",
+     "clase": "tendencia",
+     "puesto": 34,
+     "peso": 0.0113
+    },
+    {
+     "variable": "D_pausa_max",
+     "clase": "variabilidad",
+     "puesto": 37,
+     "peso": 0.0109
+    },
+    {
+     "variable": "D_ultimos7_pct",
+     "clase": "tendencia",
+     "puesto": 38,
+     "peso": 0.0106
+    },
+    {
+     "variable": "D_dias_desde_pico",
+     "clase": "recencia",
+     "puesto": 41,
+     "peso": 0.0093
+    },
+    {
+     "variable": "D_pendiente_dia",
+     "clase": "tendencia",
+     "puesto": 44,
+     "peso": 0.0086
+    },
+    {
+     "variable": "D_cambio_mitad",
+     "clase": "tendencia",
+     "puesto": 46,
+     "peso": 0.0084
+    },
+    {
+     "variable": "P_cambio_mezcla",
+     "clase": "tendencia",
+     "puesto": 49,
+     "peso": 0.0074
+    },
+    {
+     "variable": "M_dias_desde_pago",
+     "clase": "recencia",
+     "puesto": 58,
+     "peso": 0.0035
+    },
+    {
+     "variable": "D_pendiente_semana",
+     "clase": "tendencia",
+     "puesto": 64,
+     "peso": 0.0
+    },
+    {
+     "variable": "D_vs_historia",
+     "clase": "cambio",
+     "puesto": 64,
+     "peso": 0.0
+    },
+    {
+     "variable": "D_actividad_vs_historia",
+     "clase": "cambio",
+     "puesto": 64,
+     "peso": 0.0
+    }
+   ]
+  },
+  "estabilidad_entre_bloques": {
+   "spearman_rangos": 0.737,
+   "jaccard_top15": 0.626
+  },
+  "casos": {
+   "A": {
+    "tipo": "verdadero positivo",
+    "bloque": "2024-S1",
+    "puntaje": 0.9907,
+    "principales": [
+     {
+      "variable": "M_pendiente_saldo_rel",
+      "valor": 0.1607,
+      "shap": 0.0854
+     },
+     {
+      "variable": "M_saldo_rel",
+      "valor": 0.1798,
+      "shap": 0.061
+     },
+     {
+      "variable": "P_h_tarde_pct",
+      "valor": 0.5602,
+      "shap": 0.0416
+     },
+     {
+      "variable": "D_cv_semana",
+      "valor": 0.0024,
+      "shap": 0.0325
+     },
+     {
+      "variable": "N_log_tiquete_medio",
+      "valor": 5.958,
+      "shap": 0.031
+     }
+    ]
+   },
+   "B": {
+    "tipo": "falso positivo",
+    "bloque": "2023-S1",
+    "puntaje": 0.9934,
+    "principales": [
+     {
+      "variable": "M_pendiente_saldo_rel",
+      "valor": 0.1718,
+      "shap": 0.1439
+     },
+     {
+      "variable": "M_intervalo_pago_max",
+      "valor": 14.0,
+      "shap": 0.082
+     },
+     {
+      "variable": "I_economico",
+      "valor": 76.8,
+      "shap": 0.0798
+     },
+     {
+      "variable": "M_intervalo_pago_medio",
+      "valor": null,
+      "shap": -0.0658
+     },
+     {
+      "variable": "M_nunca_pago",
+      "valor": 1.0,
+      "shap": -0.059
+     }
+    ]
+   }
+  },
+  "control_conjunto": {
+   "filas_donde_f_iguala_al_puntaje_real": 1.0,
+   "max_descuadre_suma_shap": 0.0001,
+   "nota": "f = rango dentro del bloque; difiere del puntaje real a lo sumo en un escalón de rango por empates numéricos"
+  },
+  "componentes": {
+   "spearman_logistica_vs_catboost": 0.407,
+   "spearman_conjunto_vs_logistica": 0.881,
+   "spearman_conjunto_vs_catboost": 0.683,
+   "jaccard_top15_logistica_vs_catboost": 0.304,
+   "top5_logistica": [
+    "M_intervalo_pago_max",
+    "M_pendiente_saldo_rel",
+    "M_utilidad_neg_dias",
+    "M_saldo_rel",
+    "M_intervalo_pago_medio"
+   ],
+   "top5_catboost": [
+    "M_pendiente_saldo_rel",
+    "N_tasa_comision",
+    "M_pago_rel",
+    "M_saldo_rel",
+    "N_log_tiquete_medio"
+   ],
+   "peso_por_grupo_logistica": {
+    "dinero": 0.45,
+    "dinámica": 0.173,
+    "producto y horario": 0.163,
+    "niveles": 0.125,
+    "índice social": 0.089
+   },
+   "peso_por_grupo_catboost": {
+    "dinero": 0.375,
+    "niveles": 0.207,
+    "producto y horario": 0.205,
+    "dinámica": 0.143,
+    "índice social": 0.069
+   }
+  }
+ },
+ "nota": "Solo datos de desarrollo (t0 < 2025): en cada bloque se entrena con su entrenamiento y se explica su evaluación. SHAP explica al modelo, no causas. Principal en log-odds (SHAP exacto de la logística); nuevos en puntos de rango (PermutationExplainer sobre el rango dentro del bloque, que reproduce el puntaje del promedio de rangos)."
+}

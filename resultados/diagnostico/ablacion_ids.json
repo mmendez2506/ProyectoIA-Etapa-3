@@ -1,0 +1,23 @@
+{
+ "variables_con_I": 65,
+ "variables_sin_I": 58,
+ "auc_por_bloque_con_I": {
+  "2023-S1": 0.724,
+  "2023-S2": 0.7921,
+  "2024-S1": 0.7867,
+  "2024-S2": 0.7855
+ },
+ "auc_por_bloque_sin_I": {
+  "2023-S1": 0.7061,
+  "2023-S2": 0.726,
+  "2024-S1": 0.7805,
+  "2024-S2": 0.7909
+ },
+ "auc_medio_con_I": 0.7721,
+ "auc_medio_sin_I": 0.7509,
+ "diferencia_sin_menos_con": -0.0212,
+ "ic95": [
+  -0.0362,
+  -0.0056
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "principal": {
+  "conjunto": "mejor del Paso 5",
+  "modelo": "logística regularizada",
+  "auc": 0.7394,
+  "razon": "ningún modelo supera a la logística con IC que excluye el cero"
+ },
+ "nuevos": {
+  "conjunto": "mejor del Paso 5",
+  "modelo": "promedio logística + catboost",
+  "auc": 0.7721,
+  "razon": "supera a la logística con IC que excluye el cero"
+ }
+}
