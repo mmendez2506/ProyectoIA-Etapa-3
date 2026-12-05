@@ -1,15 +1,51 @@
-# Riesgo de abandono con deuda — Etapa 2
+# Riesgo de abandono con deuda — Etapa 3
 
-**Estudiantes:** María Félix Méndez Abarca, Cristhian Rivas Zúñiga y Jozafath Pérez Fernández  
+**Estudiantes:** María Félix Méndez Abarca y Jozafath Pérez Fernández  
 **Curso:** Inteligencia Artificial — Instituto Tecnológico de Costa Rica
 
 ## Sobre el proyecto
 
-En esta segunda etapa buscamos identificar qué vendedores podrían dejar de operar y mantener una deuda pendiente. Para hacerlo, trabajamos con modelos de aprendizaje automático sobre datos tabulares y utilizamos SHAP para entender qué variables influyen más en sus predicciones.
+El proyecto busca identificar qué vendedores podrían dejar de operar y mantener una deuda pendiente. Para hacerlo, trabajamos con modelos de aprendizaje automático sobre datos tabulares y utilizamos SHAP para entender qué variables influyen más en sus predicciones. La Etapa 2 construyó y evaluó los modelos; en esta tercera etapa agregamos un agente asesor que los consulta y explica el resultado (ver la sección siguiente).
 
 El trabajo incluye dos análisis: uno considera a todos los vendedores y el otro se enfoca en quienes apenas están comenzando, utilizando la información disponible durante sus primeros días. La propuesta metodológica se describe con más detalle en el artículo de la Etapa 1.
 
 Los datos utilizados pertenecen a la empresa y son privados, por lo que no se incluyen en el repositorio. Sin embargo, **los notebooks de la carpeta `notebooks/` pueden consultarse directamente en GitHub**, con sus tablas, gráficos y resultados, sin necesidad de ejecutar el proyecto.
+
+## Etapa 3: agente asesor
+
+El agente es un modelo de lenguaje con llamadas a herramientas. Una persona le pregunta por un vendedor en español, el agente consulta nuestro modelo de riesgo y explica el puntaje y las variables principales (SHAP) con palabras sencillas. El modelo de lenguaje no calcula nada: el puntaje y el SHAP salen del modelo de la Etapa 2.
+
+El agente solo recibe el número del vendedor, el puntaje, el nivel relativo de cada variable y su aporte SHAP. No ve valores crudos ni la etiqueta, y solo consulta fotos anteriores a 2025. No decide sobre personas: ayuda a priorizar qué casos revisar.
+
+**Archivos principales**
+
+- `src/agente/servicio_modelo.py`: calcula el puntaje y el SHAP de un vendedor.
+- `src/agente/asesor.py`: el agente, sus reglas, sus herramientas y el registro de cada consulta.
+- `src/agente/llm_gemini.py`: conexión con Gemini. El agente también puede usar Claude (`crear_llm()` elige según la clave que haya).
+- `src/agente/casos.py`: elige vendedores reales de los datos locales para las pruebas.
+- `tests/etapa3/escenarios.json` y `tests/etapa3/validar_agente.py`: los 23 escenarios de validación y el script que los corre.
+- `tests/etapa3/demo_video.py`: corre las preguntas de la demostración.
+- `docs/etapa3/agente.md`, `docs/etapa3/validacion_agente.md` y `docs/etapa3/evidencia_agente.md`: descripción del agente, resultados de la validación y evidencia.
+
+**Cómo ejecutarlo.** Necesita el paquete de datos de la Etapa 2 (ver más abajo) y una clave de API. Para Gemini, con el plan gratuito, la clave se saca en aistudio.google.com/apikey. La clave se pone solo en la terminal; no se guarda en ningún archivo del repositorio.
+
+```powershell
+$env:GEMINI_API_KEY = "su_clave"
+$env:AGENTE_MODELO = "gemini-3.5-flash-lite"
+.venv\Scripts\python.exe src\agente\asesor.py --una "¿Qué riesgo tiene el vendedor 31?"
+```
+
+Sin `--una` abre un chat. Con `--simulado` corre sin API, solo para probar el flujo; no usa un modelo de lenguaje y no cuenta como evidencia. Con `ANTHROPIC_API_KEY` usa Claude.
+
+**Validación.** Los escenarios cubren casos normales, vendedores nuevos, límites, preguntas fuera de tema, instrucciones escondidas en los datos y fallas del servicio:
+
+```powershell
+.venv\Scripts\python.exe tests\etapa3\validar_agente.py
+```
+
+El plan gratuito de Gemini limita las peticiones por día y por modelo. Por eso el script guarda el avance después de cada escenario y se detiene con un aviso si se acaba la cuota; `--faltan` corre solo los que no han pasado. Los resultados quedan en `resultados/etapa3/`, que no se incluye en Git.
+
+Con el plan gratuito, Google puede usar los datos enviados. Por eso al modelo de lenguaje solo le llegan el número del vendedor, el puntaje y niveles relativos.
 
 ## Cómo ejecutar el proyecto
 
